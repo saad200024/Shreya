@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Project: Coffee ☕</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body>
+
+<div id="app">
+
+    <!-- ==========================================
+         HAAREYA MUSIC
+    =========================================== -->
+
+    <video
+        id="music"
+        preload="auto"
+        playsinline>
+
+        <source src="haareya.mp4"
+                type="video/mp4">
+
+    </video>
+
+
+    <!-- ==========================================
+         PARTICLE CANVAS
+    =========================================== -->
+
+    <canvas id="canvas"></canvas>
+
+    <div class="grid"></div>
+
+    <div class="scanlines"></div>
+
+    <div id="cursorGlow"></div>
+
+
+    <!-- ==========================================
+         INTRO
+    =========================================== -->
+
+    <section id="intro">
+
+        <div class="intro-content">
+
+            <div class="intro-symbol">
+
+                <div class="core"></div>
+
+            </div>
+
+
+            <div class="intro-text"
+                 id="introText">
+
+                INITIALIZING...
+
+            </div>
+
+
+            <div class="intro-sub">
+
+                ARTIFICIAL INTELLIGENCE SYSTEM
+
+            </div>
+
+
+            <div class="progress">
+
+                <div class="progress-bar"
+                     id="progressBar">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         JARVIS HUD
+    =========================================== -->
+
+    <section id="hud">
+
+        <div class="hud-top">
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                SYSTEM ONLINE
+
+            </div>
+
+
+            <div>
+
+                PROJECT : COFFEE
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CENTRAL CORE -->
+
+        <div class="core-container">
+
+            <div class="ring ring1"></div>
+
+            <div class="ring ring2"></div>
+
+            <div class="ring ring3"></div>
+
+            <div class="ring ring4"></div>
+
+            <div class="hub-core"></div>
+
+        </div>
+
+
+
+        <!-- LEFT PANEL -->
+
+        <div class="data-panel panel-left">
+
+            <strong>
+                EARTH SCAN
+            </strong>
+
+            <div class="data-line">
+                GLOBAL DATABASE : ONLINE
+            </div>
+
+            <div class="data-line">
+                LOCATION : UNIVERSITY
+            </div>
+
+            <div class="data-line">
+                SEARCHING...
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT PANEL -->
+
+        <div class="data-panel panel-right">
+
+            <strong>
+                SUBJECT ANALYSIS
+            </strong>
+
+            <div class="data-line">
+                STATUS : MATCH FOUND
+            </div>
+
+            <div class="data-line">
+                HEART SIGNAL : DETECTED
+            </div>
+
+            <div class="data-line">
+                RISK LEVEL : WORTH IT
+            </div>
+
+        </div>
+
+
+
+        <!-- RADAR -->
+
+        <div class="radar">
+
+            <div class="radar-dot"
+                 style="left:65%;top:35%;">
+            </div>
+
+            <div class="radar-dot"
+                 style="left:35%;top:65%;">
+            </div>
+
+            <div class="radar-label">
+                LIVE RADAR
+            </div>
+
+        </div>
+
+
+
+        <!-- ANALYSIS -->
+
+        <div class="analysis">
+
+            <div class="analysis-label">
+                SUBJECT IDENTIFIED
+            </div>
+
+            <div class="analysis-name">
+                SHREYA
+            </div>
+
+            <div class="compatibility">
+
+                COFFEE COMPATIBILITY :
+
+                <span>
+                    99.98%
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         GLITCH
+    =========================================== -->
+
+    <div id="glitch"></div>
+
+
+
+    <!-- ==========================================
+         PROPOSAL
+    =========================================== -->
+
+    <section id="proposal">
+
+        <div class="card">
+
+            <div class="small-label">
+
+                ACCESS GRANTED ❤️
+
+            </div>
+
+
+            <div class="hello">
+
+                Hello Shreya...
+
+            </div>
+
+
+            <div class="question">
+
+                Would you like<br>
+
+                to grab a coffee<br>
+
+                with me sometime?
+
+            </div>
+
+
+            <div class="coffee">
+
+                ☕
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button
+                    class="choice"
+                    id="yesBtn">
+
+                    ☕ YES, LET'S GO
+
+                </button>
+
+
+                <button
+                    class="choice"
+                    id="noBtn">
+
+                    NO 😶
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         SUCCESS
+    =========================================== -->
+
+    <section id="success">
+
+        <div class="success-content">
+
+            <div class="success-title">
+
+                Coffee Date Confirmed ☕
+
+            </div>
+
+
+            <div class="success-sub">
+
+                SEE YOU SOON
+
+            </div>
+
+
+            <div class="success-name">
+
+                SHREYA ❤️
+
+            </div>
+
+
+            <div class="signature">
+
+                — PARTHIV
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const intro =
+    document.getElementById("intro");
+
+const introText =
+    document.getElementById("introText");
+
+const progressBar =
+    document.getElementById("progressBar");
+
+const hud =
+    document.getElementById("hud");
+
+const glitch =
+    document.getElementById("glitch");
+
+const proposal =
+    document.getElementById("proposal");
+
+const success =
+    document.getElementById("success");
+
+const music =
+    document.getElementById("music");
+
+
+/* =========================================================
+   MUSIC SETTINGS
+========================================================= */
+
+music.volume = 0;
+
+let musicStarted = false;
+
+let musicFade;
+
+
+/* Start Haareya */
+
+function startMusic(){
+
+    if(musicStarted)
+        return;
+
+    musicStarted = true;
+
+    music.currentTime = 0;
+
+    music.volume = 0;
+
+    const playPromise =
+        music.play();
+
+    if(playPromise !== undefined){
+
+        playPromise.catch(() => {
+
+            musicStarted = false;
+
+        });
+
+    }
+
+    fadeMusicIn();
+
+}
+
+
+/* Fade IN */
+
+function fadeMusicIn(){
+
+    clearInterval(musicFade);
+
+    musicFade =
+        setInterval(() => {
+
+            if(music.volume < 0.55){
+
+                music.volume += 0.02;
+
+            }else{
+
+                clearInterval(musicFade);
+
+            }
+
+        },100);
+
+}
+
+
+/* Fade OUT */
+
+function fadeMusicOut(){
+
+    clearInterval(musicFade);
+
+    musicFade =
+        setInterval(() => {
+
+            if(music.volume > 0.02){
+
+                music.volume -= 0.02;
+
+            }else{
+
+                music.volume = 0;
+
+                clearInterval(musicFade);
+
+            }
+
+        },100);
+
+}
+
+
+/* =========================================================
+   INTRO SEQUENCE
+========================================================= */
+
+const introSequence = [
+
+    "INITIALIZING...",
+
+    "BLUE ENERGY DETECTED",
+
+    "AI CORE ONLINE",
+
+    "SCANNING EARTH...",
+
+    "SEARCHING UNIVERSITY DATABASE...",
+
+    "MATCH FOUND ❤️",
+
+    "SUBJECT IDENTIFIED",
+
+    "SHREYA",
+
+    "DEPARTMENT : ENGLISH",
+
+    "AI ANALYSIS IN PROGRESS...",
+
+    "COFFEE COMPATIBILITY : 99.98%",
+
+    "ACCESS GRANTED"
+
+];
+
+
+let currentStep = 0;
+
+
+function runIntro(){
+
+    if(currentStep >= introSequence.length){
+
+        setTimeout(
+            startTransition,
+            600
+        );
+
+        return;
+
+    }
+
+
+    introText.style.opacity = "0";
+
+
+    setTimeout(() => {
+
+        introText.textContent =
+            introSequence[currentStep];
+
+        introText.style.opacity = "1";
+
+
+        progressBar.style.width =
+            (
+                (currentStep + 1) /
+                introSequence.length *
+                100
+            ) + "%";
+
+
+        currentStep++;
+
+
+        setTimeout(
+            runIntro,
+            700
+        );
+
+    },150);
+
+}
+
+
+function startTransition(){
+
+    hud.classList.add("active");
+
+
+    setTimeout(() => {
+
+        glitch.classList.add("active");
+
+
+        setTimeout(() => {
+
+            intro.classList.add("hidden");
+
+        },200);
+
+
+        setTimeout(() => {
+
+            proposal.classList.add("show");
+
+            /*
+             * গান এখানে শুরু হবে
+             */
+            startMusic();
+
+        },700);
+
+    },1700);
+
+}
+
+
+setTimeout(
+    runIntro,
+    1000
+);
+
+
+/* =========================================================
+   AUTOPLAY FALLBACK
+========================================================= */
+
+function tryStartMusic(){
+
+    if(
+        proposal.classList.contains("show")
+        &&
+        !musicStarted
+    ){
+
+        startMusic();
+
+    }
+
+}
+
+
+document.addEventListener(
+    "click",
+    tryStartMusic,
+    {once:false}
+);
+
+
+document.addEventListener(
+    "touchstart",
+    tryStartMusic,
+    {once:false}
+);
+
+
+/* =========================================================
+   MOUSE GLOW
+========================================================= */
+
+const cursorGlow =
+    document.getElementById("cursorGlow");
+
+
+document.addEventListener(
+    "mousemove",
+    function(e){
+
+        cursorGlow.style.left =
+            e.clientX + "px";
+
+        cursorGlow.style.top =
+            e.clientY + "px";
+
+    }
+);
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+const canvas =
+    document.getElementById("canvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+
+let particles = [];
+
+
+function resizeCanvas(){
+
+    canvas.width =
+        window.innerWidth;
+
+    canvas.height =
+        window.innerHeight;
+
+}
+
+
+resizeCanvas();
+
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+function createParticles(){
+
+    particles = [];
+
+
+    const count =
+        window.innerWidth < 700
+        ? 55
+        : 110;
+
+
+    for(
+        let i = 0;
+        i < count;
+        i++
+    ){
+
+        particles.push({
+
+            x:
+                Math.random()
+                * canvas.width,
+
+            y:
+                Math.random()
+                * canvas.height,
+
+            size:
+                Math.random()
+                * 1.8 + .4,
+
+            speed:
+                Math.random()
+                * .5 + .1,
+
+            opacity:
+                Math.random()
+                * .6 + .1
+
+        });
+
+    }
+
+}
+
+
+createParticles();
+
+
+function animateParticles(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    particles.forEach(p => {
+
+        p.y -= p.speed;
+
+
+        if(p.y < -10){
+
+            p.y =
+                canvas.height + 10;
+
+            p.x =
+                Math.random()
+                * canvas.width;
+
+        }
+
+
+        ctx.beginPath();
+
+
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
+
+
+        ctx.fillStyle =
+            `rgba(
+                70,
+                220,
+                255,
+                ${p.opacity}
+            )`;
+
+
+        ctx.fill();
+
+    });
+
+
+    requestAnimationFrame(
+        animateParticles
+    );
+
+}
+
+
+animateParticles();
+
+
+/* =========================================================
+   NO BUTTON
+========================================================= */
+
+const noBtn =
+    document.getElementById("noBtn");
+
+
+const noMessages = [
+
+    "Nice Try 😜",
+
+    "Catch Me 😂",
+
+    "Impossible 🤭",
+
+    "Coffee First ☕",
+
+    "Nope 😌",
+
+    "Try Again 😂",
+
+    "System Says YES 😭"
+
+];
+
+
+let noIndex = 0;
+
+
+function moveNoButton(){
+
+    const buttonWidth =
+        noBtn.offsetWidth;
+
+    const buttonHeight =
+        noBtn.offsetHeight;
+
+
+    const maxX =
+        window.innerWidth -
+        buttonWidth -
+        20;
+
+
+    const maxY =
+        window.innerHeight -
+        buttonHeight -
+        20;
+
+
+    const x =
+        Math.random() *
+        Math.max(10,maxX);
+
+
+    const y =
+        Math.random() *
+        Math.max(10,maxY);
+
+
+    noBtn.style.position =
+        "fixed";
+
+
+    noBtn.style.left =
+        Math.max(10,x) + "px";
+
+
+    noBtn.style.top =
+        Math.max(10,y) + "px";
+
+
+    noBtn.textContent =
+        noMessages[noIndex];
+
+
+    noIndex =
+        (
+            noIndex + 1
+        )
+        %
+        noMessages.length;
+
+}
+
+
+/* Desktop */
+
+noBtn.addEventListener(
+    "mouseenter",
+    moveNoButton
+);
+
+
+/* Mobile */
+
+noBtn.addEventListener(
+    "touchstart",
+    function(e){
+
+        e.preventDefault();
+
+        moveNoButton();
+
+    },
+    {
+        passive:false
+    }
+);
+
+
+/* Click */
+
+noBtn.addEventListener(
+    "click",
+    moveNoButton
+);
+
+
+/* =========================================================
+   YES BUTTON
+========================================================= */
+
+const yesBtn =
+    document.getElementById("yesBtn");
+
+
+yesBtn.addEventListener(
+    "click",
+    celebrate
+);
+
+
+function celebrate(){
+
+    /*
+     * Music একটু louder হবে
+     */
+
+    clearInterval(musicFade);
+
+    music.volume = 0.72;
+
+
+    proposal.classList.remove(
+        "show"
+    );
+
+
+    setTimeout(() => {
+
+        success.classList.add(
+            "show"
+        );
+
+
+        createHeartExplosion();
+
+        createSakura();
+
+    },500);
+
+}
+
+
+/* =========================================================
+   HEART EXPLOSION
+========================================================= */
+
+function createHeartExplosion(){
+
+    const hearts = [
+
+        "❤️",
+        "💙",
+        "💗",
+        "💕",
+        "💖"
+
+    ];
+
+
+    for(
+        let i = 0;
+        i < 70;
+        i++
+    ){
+
+        const heart =
+            document.createElement("div");
+
+
+        heart.className =
+            "heart";
+
+
+        heart.textContent =
+            hearts[
+                Math.floor(
+                    Math.random()
+                    * hearts.length
+                )
+            ];
+
+
+        const angle =
+            Math.random()
+            * Math.PI * 2;
+
+
+        const distance =
+            150 +
+            Math.random() * 450;
+
+
+        const x =
+            Math.cos(angle)
+            * distance;
+
+
+        const y =
+            Math.sin(angle)
+            * distance;
+
+
+        heart.style.setProperty(
+            "--x",
+            `${x}px`
+        );
+
+
+        heart.style.setProperty(
+            "--y",
+            `${y}px`
+        );
+
+
+        heart.style.fontSize =
+            (
+                10 +
+                Math.random() * 25
+            ) + "px";
+
+
+        success.appendChild(
+            heart
+        );
+
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        },2600);
+
+    }
+
+}
+
+
+/* =========================================================
+   SAKURA
+========================================================= */
+
+function createSakura(){
+
+    const petals = [
+
+        "🌸",
+        "🌸",
+        "✿",
+        "❀"
+
+    ];
+
+
+    for(
+        let i = 0;
+        i < 55;
+        i++
+    ){
+
+        const petal =
+            document.createElement("div");
+
+
+        petal.className =
+            "petal";
+
+
+        petal.textContent =
+            petals[
+                Math.floor(
+                    Math.random()
+                    * petals.length
+                )
+            ];
+
+
+        petal.style.left =
+            Math.random()
+            * 100 + "%";
+
+
+        petal.style.fontSize =
+            (
+                10 +
+                Math.random() * 20
+            ) + "px";
+
+
+        petal.style.animationDuration =
+            (
+                5 +
+                Math.random() * 7
+            ) + "s";
+
+
+        petal.style.animationDelay =
+            Math.random() * 5 + "s";
+
+
+        petal.style.setProperty(
+            "--drift",
+            (
+                -100 +
+                Math.random() * 200
+            ) + "px"
+        );
+
+
+        success.appendChild(
+            petal
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
